@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>STRANGER ROOM — Two strangers. One room. Zero identities.</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="games.css" />
+</head>
+
+<body>
+  <!-- LANDING VIEW -->
+  <main id="landing-view" class="view active">
+    <div class="landing-card">
+      <div class="brand-badge">
+        <span class="pulse-dot"></span>
+        <span id="online-count-badge"><strong id="landing-online-count">0</strong> online now</span>
+      </div>
+
+      <h1 class="site-title">STRANGER ROOM</h1>
+      <p class="tagline">Two strangers. One room. Zero identities.</p>
+      <p class="description">Meet a random stranger. Talk, play, fight, hug or just have fun.</p>
+
+      <div class="hero-illustration" aria-hidden="true">
+        <svg viewBox="0 0 360 150" class="hero-svg" xmlns="http://www.w3.org/2000/svg">
+          <!-- Soft room backdrop -->
+          <rect x="10" y="10" width="340" height="130" rx="24" fill="#BDEBFF" />
+          <path d="M10 112 H350 V116 C350 129.25 339.25 140 326 140 H34 C20.75 140 10 129.25 10 116 Z" fill="#FFE29A" />
+          <ellipse cx="180" cy="126" rx="105" ry="10" fill="#FF91A4" />
+          <!-- Window -->
+          <rect x="148" y="24" width="64" height="50" rx="10" fill="#7CC8FF" stroke="#D8E4EF" stroke-width="5" />
+          <line x1="180" y1="24" x2="180" y2="74" stroke="#D8E4EF" stroke-width="3" />
+          <line x1="148" y1="49" x2="212" y2="49" stroke="#D8E4EF" stroke-width="3" />
+          <!-- Floating heart & speech bubble -->
+          <rect x="155" y="14" width="50" height="26" rx="13" fill="#FFFFFF" />
+          <text x="180" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#FF668C">Hi! ♥</text>
+          <!-- Left Electric Blue Blob -->
+          <g class="hero-blob-left">
+            <ellipse cx="118" cy="120" rx="26" ry="6" fill="rgba(41,51,74,0.14)" />
+            <line x1="108" y1="110" x2="105" y2="120" stroke="#2870D8" stroke-width="9" stroke-linecap="round" />
+            <line x1="128" y1="110" x2="131" y2="120" stroke="#2870D8" stroke-width="9" stroke-linecap="round" />
+            <line x1="138" y1="88" x2="156" y2="74" stroke="#398BFF" stroke-width="9" stroke-linecap="round" />
+            <path
+              d="M94 102 C92 66 100 50 118 50 C136 50 144 66 142 102 C141 112 130 114 118 114 C106 114 95 112 94 102 Z"
+              fill="#398BFF" stroke="#29334A" stroke-width="2.5" />
+            <ellipse cx="109" cy="67" rx="6" ry="9" transform="rotate(-18 109 67)" fill="rgba(255,255,255,0.35)" />
+            <circle cx="117" cy="76" r="3" fill="#29334A" />
+            <circle cx="130" cy="76" r="3" fill="#29334A" />
+            <path d="M119 84 Q124 89 129 84" fill="none" stroke="#29334A" stroke-width="2.4" stroke-linecap="round" />
+          </g>
+          <!-- Right Coral Pink Blob -->
+          <g class="hero-blob-right">
+            <ellipse cx="242" cy="120" rx="26" ry="6" fill="rgba(41,51,74,0.14)" />
+            <line x1="232" y1="110" x2="229" y2="120" stroke="#D94D6C" stroke-width="9" stroke-linecap="round" />
+            <line x1="252" y1="110" x2="255" y2="120" stroke="#D94D6C" stroke-width="9" stroke-linecap="round" />
+            <line x1="222" y1="88" x2="204" y2="74" stroke="#FF6485" stroke-width="9" stroke-linecap="round" />
+            <path
+              d="M218 102 C216 66 224 50 242 50 C260 50 268 66 266 102 C265 112 254 114 242 114 C230 114 219 112 218 102 Z"
+              fill="#FF6485" stroke="#29334A" stroke-width="2.5" />
+            <ellipse cx="233" cy="67" rx="6" ry="9" transform="rotate(-18 233 67)" fill="rgba(255,255,255,0.35)" />
+            <circle cx="230" cy="76" r="3" fill="#29334A" />
+            <circle cx="243" cy="76" r="3" fill="#29334A" />
+            <path d="M231 84 Q236 89 241 84" fill="none" stroke="#29334A" stroke-width="2.4" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+
+      <button id="btn-meet-stranger" class="btn btn-primary btn-lg" type="button">
+        MEET A STRANGER
+      </button>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <h3>Anonymous Play</h3>
+          <p>No accounts, no profiles, no names. You appear as a cute pastel blob in a shared 2D room.</p>
+        </div>
+        <div class="info-box">
+          <h3>Zero Storage Privacy</h3>
+          <p>Messages and rooms live only in temporary memory and vanish the moment you leave or hit Next.</p>
+        </div>
+      </div>
+
+      <p class="controls-hint">
+        Desktop: <kbd>A</kbd>/<kbd>D</kbd> or <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> to move, <kbd>Space</kbd> to jump
+        &bull; Mobile: Touch buttons
+      </p>
+    </div>
+  </main>
+
+  <!-- MATCHMAKING OVERLAY -->
+  <section id="waiting-view" class="view" aria-live="polite">
+    <div class="waiting-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2>Looking for a stranger...</h2>
+      <p id="waiting-subtitle">Matching you into a private 2-person room.</p>
+      <button id="btn-cancel-wait" class="btn btn-secondary" type="button">Cancel</button>
+    </div>
+  </section>
+
+  <!-- ROOM VIEW -->
+  <section id="room-view" class="view">
+    <header class="room-topbar">
+      <div class="topbar-left">
+        <span class="brand-logo" aria-hidden="true">👻</span>
+        <div class="brand-text-group">
+          <span class="room-brand"></span>
+          <span class="online-line"><span class="pulse-dot"></span><span id="room-online-count">0</span> online</span>
+        </div>
+        <span class="status-pill" id="room-status-pill">Connected</span>
+      </div>
+    </header>
+
+    <div class="room-main">
+      <!-- Left Card: 2D Arena + Exact Existing Buttons -->
+      <div class="arena-card">
+        <div class="stage-wrapper" id="stage-wrapper">
+          <canvas id="game-canvas" width="960" height="540"></canvas>
+
+          <div id="room-banner" class="room-banner hidden" role="status">
+            <span id="room-banner-text"></span>
+            <button id="btn-banner-rematch" class="btn btn-primary btn-sm hidden" type="button">Find New
+              Stranger</button>
+          </div>
+
+          <!-- Compact Romantic Invitation Popup -->
+          <div id="romantic-invite-popup" class="romantic-popup hidden" role="dialog" aria-live="polite">
+            <span id="romantic-invite-text">Stranger invites you!</span>
+            <div class="romantic-popup-actions">
+              <button id="btn-invite-accept" class="btn btn-primary btn-sm" type="button">Accept</button>
+              <button id="btn-invite-decline" class="btn btn-secondary btn-sm" type="button">Decline</button>
+            </div>
+          </div>
+
+          <!-- Cooperative Romantic Action Bar (Balloon / Giant Heart / Matching Hearts / Stop) -->
+          <div id="romantic-action-bar" class="romantic-action-bar hidden">
+            <button id="btn-romantic-step" class="btn btn-accent btn-sm" type="button">💖 Ready</button>
+            <button id="btn-romantic-stop" class="btn btn-secondary btn-sm" type="button">✕ End</button>
+          </div>
+
+          <!-- Mini-Game Invitation Popup -->
+          <div id="game-invite-popup" class="romantic-popup hidden" role="dialog" aria-live="polite">
+            <span id="game-invite-text">Stranger invites you to play!</span>
+            <div class="romantic-popup-actions">
+              <button id="btn-game-accept" class="btn btn-primary btn-sm" type="button">Accept</button>
+              <button id="btn-game-decline" class="btn btn-secondary btn-sm" type="button">Decline</button>
+            </div>
+          </div>
+
+          <!-- Scene Change Invitation Popup -->
+          <div id="scene-invite-popup" class="romantic-popup hidden" role="dialog" aria-live="polite">
+            <span id="scene-invite-text">Stranger wants to change the scene!</span>
+            <div class="romantic-popup-actions">
+              <button id="btn-scene-accept" class="btn btn-primary btn-sm" type="button">Accept</button>
+              <button id="btn-scene-decline" class="btn btn-secondary btn-sm" type="button">Decline</button>
+            </div>
+          </div>
+
+          <!-- Compact In-Room Mini-Game Card -->
+          <div id="game-stage-card" class="game-stage-card hidden" aria-live="polite">
+            <div class="game-card-top">
+              <span id="game-badge" class="game-badge">Game • 1/5</span>
+              <span id="game-scores" class="game-scores">You: 0 • Stranger: 0</span>
+              <button id="btn-game-quit" class="btn btn-ghost btn-sm" type="button" aria-label="Quit game">✕</button>
+            </div>
+            <div id="game-question-text" class="game-question-text"></div>
+            <div id="game-choices-grid" class="game-choices-grid"></div>
+            <div id="game-status-line" class="game-status-line"></div>
+            <div id="game-result-summary" class="game-result-summary hidden">
+              <h4 id="game-result-title"></h4>
+              <p id="game-result-sub"></p>
+              <div class="game-result-actions">
+                <button id="btn-game-play-again" class="btn btn-primary btn-sm" type="button">Play Again</button>
+                <button id="btn-game-close-result" class="btn btn-secondary btn-sm" type="button">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="arena-controls">
+          <!-- Mobile Touch Controls -->
+          <div class="mobile-controls" id="mobile-controls" aria-label="Movement controls">
+            <div class="mobile-dpad">
+              <button id="btn-touch-left" class="touch-btn" type="button" aria-label="Move Left">⬅</button>
+
+              <button id="btn-touch-right" class="touch-btn" type="button" aria-label="Move Right">➡</button>
+              <button id="btn-touch-jump" class="touch-btn touch-jump" type="button" aria-label="Jump">⬆</button>
+            </div>
+          </div>
+
+          <div class="interaction-toolbar" role="toolbar" aria-label="Avatar interactions">
+            <button class="act-btn" data-action="wave" type="button">👋Hi</button>
+            <button class="act-btn" data-action="dance" type="button">💃</button>
+            <button class="act-btn" data-action="punch" type="button">🥊</button>
+            <button class="act-btn" data-action="kick" type="button">🦶</button>
+
+            <div class="toolbar-divider"></div>
+
+            <button id="btn-shoot" class="act-btn act-shoot" type="button">🔫</button>
+
+            <div class="throw-group">
+              <select id="throw-select" class="throw-select" aria-label="Select throwable object">
+                <option value="ball">⚽</option>
+                <option value="pillow">🛏️</option>
+
+                <option value="tomato">🍅</option>
+                <option value="paper">📄</option>
+                <option value="balloon">🎈</option>
+                <option value="banana">🍌</option>
+                <option value="bomb">💣</option>
+              </select>
+              <button id="btn-throw" class="act-btn act-throw" type="button" aria-label="Throw"
+                title="Throw">🎯</button>
+            </div>
+
+            <button class="act-btn" data-action="laugh" type="button">😂</button>
+            <button class="act-btn" data-action="cry" type="button">😢</button>
+            <button class="act-btn" data-action="sleep" type="button">😴</button>
+            <button class="act-btn" data-action="shock" type="button">😲</button>
+            <button class="act-btn" data-action="angry" type="button" title="Angry">😡</button>
+            <button id="btn-romantic-menu" class="act-btn act-romantic" type="button" aria-expanded="false">❤️</button>
+            <button id="btn-games-menu" class="act-btn act-games" type="button" aria-expanded="false">🎮</button>
+            <button id="btn-scene-menu" class="act-btn act-scene" type="button" aria-expanded="false"
+              title="Change Scene">🌍</button>
+          </div>
+
+          <form id="chat-form" class="chat-bar" autocomplete="off">
+            <button id="btn-next-stranger" class="btn btn-next-coral" type="button">Next &rarr;</button>
+            <input id="chat-input" type="text" maxlength="150" placeholder="Type a message... (appears above your blob)"
+              aria-label="Chat message" />
+            <span id="chat-char-count" class="char-count">0/150</span>
+            <button id="btn-send-chat" class="btn btn-send-circle" type="submit" aria-label="Send message">➤</button>
+          </form>
+
+          <div class="bottom-utility-bar">
+            <button id="btn-romantic-toggle" class="btn btn-chip btn-sm" type="button"
+              title="Enable or disable romantic invitations">
+              💌 <span id="romantic-setting-label">ON</span>
+            </button>
+            <button id="btn-leave-room" class="btn btn-ghost btn-sm" type="button">Leave</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Change Scene Panel -->
+  <div id="scene-panel" class="scene-panel hidden" role="dialog" aria-label="Change Background Scene">
+    <div class="scene-panel-header">
+      <span>🌍 Change Scene</span>
+      <button id="btn-close-scene" class="btn btn-ghost btn-sm" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="scene-grid">
+      <button class="scene-card active" data-scene="default" type="button">
+        <span class="scene-thumb thumb-default">🏠</span>
+        <span class="scene-name">Cozy Room</span>
+      </button>
+      <button class="scene-card" data-scene="bedroom" type="button">
+        <span class="scene-thumb thumb-bedroom">🛏️</span>
+        <span class="scene-name">Cozy Bedroom</span>
+      </button>
+      <button class="scene-card" data-scene="beach" type="button">
+        <span class="scene-thumb thumb-beach">🏖️</span>
+        <span class="scene-name">Beach</span>
+      </button>
+      <button class="scene-card" data-scene="rooftop" type="button">
+        <span class="scene-thumb thumb-rooftop">🌃</span>
+        <span class="scene-name">Night Rooftop</span>
+      </button>
+      <button class="scene-card" data-scene="arcade" type="button">
+        <span class="scene-thumb thumb-arcade">🕹️</span>
+        <span class="scene-name">Arcade</span>
+      </button>
+      <button class="scene-card" data-scene="camping" type="button">
+        <span class="scene-thumb thumb-camping">⛺</span>
+        <span class="scene-name">Camping</span>
+      </button>
+      <button class="scene-card" data-scene="cafe" type="button">
+        <span class="scene-thumb thumb-cafe">☕</span>
+        <span class="scene-name">Rainy Café</span>
+      </button>
+      <button class="scene-card" data-scene="snow" type="button">
+        <span class="scene-thumb thumb-snow">❄️</span>
+        <span class="scene-name">Snow World</span>
+      </button>
+      <button class="scene-card" data-scene="underwater" type="button">
+        <span class="scene-thumb thumb-underwater">🐠</span>
+        <span class="scene-name">Underwater</span>
+      </button>
+      <button class="scene-card" data-scene="stargazing" type="button">
+        <span class="scene-thumb thumb-stargazing">🌌</span>
+        <span class="scene-name">Stargazing</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Play Together Mini-Games Panel -->
+  <div id="games-panel" class="games-panel hidden" role="dialog" aria-label="Play Together Mini-Games">
+    <div class="games-panel-header">
+      <span>🎮 Play Together</span>
+      <button id="btn-close-games" class="btn btn-ghost btn-sm" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="games-list">
+      <div class="game-option-card">
+        <div class="game-option-info">
+          <h4>❤️ Match the Answer</h4>
+          <p>Pick an answer to 5 fun questions &amp; see if you think alike!</p>
+          <span class="game-duration">⏱️ ~1 min • 5 rounds</span>
+        </div>
+        <button class="btn btn-primary btn-sm btn-play-game" data-game="match_answer" type="button">Play</button>
+      </div>
+      <div class="game-option-card">
+        <div class="game-option-info">
+          <h4>🤔 Would You Rather?</h4>
+          <p>Choose between two wild dilemmas and reveal choices together!</p>
+          <span class="game-duration">⏱️ ~1 min • 5 rounds</span>
+        </div>
+        <button class="btn btn-accent btn-sm btn-play-game" data-game="would_you_rather" type="button">Play</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Romantic Activities Panel -->
+  <div id="romantic-panel" class="romantic-panel hidden" role="dialog" aria-label="Romantic Activities">
+    <div class="romantic-panel-header">
+      <span>❤️ Romantic Activities</span>
+      <button id="btn-close-romantic" class="btn btn-ghost btn-sm" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="romantic-grid">
+      <button class="rom-btn rom-pink" data-romantic="hold_hands" type="button">🤝 Hold Hands</button>
+      <button class="rom-btn rom-rose" data-romantic="give_rose" type="button">🌹 Give a Rose</button>
+      <button class="rom-btn rom-purple" data-romantic="slow_dance" type="button">💃 Slow Dance</button>
+      <button class="rom-btn rom-blue" data-romantic="stargazing" type="button">🌙 Stargazing</button>
+      <button class="rom-btn rom-cyan" data-romantic="umbrella" type="button">☂️ Umbrella</button>
+      <button class="rom-btn rom-pink" data-romantic="heart_balloon" type="button">🎈 Heart Balloon</button>
+      <button class="rom-btn rom-peach" data-romantic="picnic" type="button">🧺 Picnic</button>
+      <button class="rom-btn rom-rose" data-romantic="blow_kiss" type="button">😘 Blow a Kiss</button>
+      <button class="rom-btn rom-purple" data-romantic="cuddle" type="button">🫂 Cuddle</button>
+      <button class="rom-btn rom-gold" data-romantic="proposal" type="button">💍 Proposal</button>
+      <button class="rom-btn rom-peach" data-romantic="love_letter" type="button">💌 Love Letter</button>
+      <button class="rom-btn rom-rose" data-romantic="giant_heart" type="button">💖 Giant Heart</button>
+      <button class="rom-btn rom-blue" data-romantic="fireworks" type="button">🎆 Fireworks</button>
+      <button class="rom-btn rom-pink" data-romantic="matching_hearts" type="button">💞 Match Hearts</button>
+    </div>
+  </div>
+
+  <!-- Love Letter Compose / Read Modal -->
+  <div id="letter-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+    <div class="modal-card letter-card">
+      <h3 id="letter-title">💌 Love Letter</h3>
+      <p id="letter-subtitle">Write a short anonymous note (max 150 characters).</p>
+      <textarea id="letter-textarea" maxlength="150" rows="3" placeholder="You're awesome to hang out with!"></textarea>
+      <div id="letter-read-box" class="letter-read-box hidden"></div>
+      <div class="modal-actions">
+        <button id="btn-letter-cancel" class="btn btn-secondary btn-sm" type="button">Close</button>
+        <button id="btn-letter-send" class="btn btn-accent btn-sm" type="button">Send Envelope 💌</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

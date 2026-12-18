@@ -1,0 +1,211 @@
+/* Play Together Mini-Games UI */
+.act-games {
+  background: linear-gradient(135deg, #477BFF 0%, #A77BFF 100%) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.games-panel {
+  position: fixed;
+  bottom: 124px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(440px, calc(100vw - 20px));
+  background: var(--surface);
+  border: 2px solid #5B8CFF;
+  border-radius: 20px;
+  padding: 14px;
+  z-index: 45;
+  box-shadow: 0 18px 44px rgba(2, 6, 23, 0.65);
+}
+
+.games-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: #93C5FD;
+  margin-bottom: 10px;
+}
+
+.games-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.game-option-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #283548;
+  border: 1px solid #3B4C66;
+}
+
+.game-option-info h4 {
+  font-size: 0.94rem;
+  color: #F8FAFC;
+  margin-bottom: 3px;
+}
+
+.game-option-info p {
+  font-size: 0.78rem;
+  color: #94A3B8;
+  line-height: 1.35;
+}
+
+.game-duration {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #FDE68A;
+}
+
+/* Compact In-Room Game Card (positioned at top so avatars remain visible) */
+.game-stage-card {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, calc(100% - 16px));
+  background: rgba(30, 41, 59, 0.94);
+  backdrop-filter: blur(6px);
+  border: 2px solid #A77BFF;
+  border-radius: 18px;
+  padding: 10px 12px;
+  z-index: 16;
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.55);
+  color: #F8FAFC;
+}
+
+.game-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+}
+
+.game-badge {
+  background: rgba(167, 123, 255, 0.2);
+  color: #DDD6FE;
+  border: 1px solid rgba(167, 123, 255, 0.4);
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.game-scores {
+  font-weight: 700;
+  color: #FDE68A;
+}
+
+.game-question-text {
+  font-size: 0.96rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 10px;
+  color: #FFFFFF;
+}
+
+.game-choices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.game-choice-btn {
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 9px 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1E293B;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, filter 0.12s ease;
+}
+
+.game-choice-btn:nth-child(1) { background: #BFDBFE; }
+.game-choice-btn:nth-child(2) { background: #FBCFE8; }
+.game-choice-btn:nth-child(3) { background: #DDD6FE; }
+.game-choice-btn:nth-child(4) { background: #FDE68A; }
+
+.game-choice-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.game-choice-btn.selected {
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(91, 140, 255, 0.65);
+}
+
+.game-choice-btn:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.game-status-line {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  min-height: 20px;
+}
+
+.game-status-match {
+  color: #FDA4AF;
+  font-size: 0.92rem;
+}
+
+.game-status-diff {
+  color: #93C5FD;
+}
+
+.game-result-summary {
+  text-align: center;
+  padding: 6px 4px;
+}
+
+.game-result-summary h4 {
+  font-size: 1rem;
+  color: #FDA4AF;
+  margin-bottom: 6px;
+}
+
+.game-result-summary p {
+  font-size: 0.84rem;
+  color: #CBD5E1;
+  margin-bottom: 10px;
+}
+
+.game-result-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .games-panel {
+    bottom: 150px;
+  }
+  .game-stage-card {
+    top: 6px;
+    padding: 8px 10px;
+  }
+  .game-question-text {
+    font-size: 0.88rem;
+    margin-bottom: 8px;
+  }
+  .game-choice-btn {
+    padding: 8px 6px;
+    font-size: 0.78rem;
+  }
+}
+
